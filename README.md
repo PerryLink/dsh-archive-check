@@ -7,13 +7,13 @@
 
 # dsh-archive-check
 
-当前版本 `0.2.14`。
+当前版本 `0.2.15`。
 
 **逐行核对归档登记表的著录完整性、档号唯一性、件号连续性、保管期限用词与形成日期——输出「哪一行、哪一栏、差什么」的清单。**
 
 面向档案员与办公室文秘的 DeepSeek Harness 检查插件：规则包逐条引用法规原文，只列材料与条款之间的字面差异，不下合规结论、不认定责任、不改原件。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.1`（2026-11-22）。
+最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
