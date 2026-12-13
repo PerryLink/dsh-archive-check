@@ -8,13 +8,11 @@
 
 # dsh-archive-check
 
+Versão atual `0.2.22`.
+
 **Verifica linha a linha um registo de arquivo: descrição completa, 档号 únicos, 件号 sem falhas, prazos de conservação conforme a sua própria tabela e datas legíveis — e devolve uma lista do que está inconsistente, onde e como corrigir.**
 
 Um plugin de verificação de arquivos para DeepSeek Harness, feito para arquivistas e pessoal de escritório: o pacote de regras cita a regulamentação literalmente, assinala apenas diferenças literais face às cláusulas citadas, e nunca decide conformidade, nunca atribui responsabilidade e nunca toca no original.
-
-Última verificação: DeepSeek Harness.
-
-Última verificação: DeepSeek Harness.
 
 Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 

@@ -8,7 +8,7 @@
 
 # dsh-archive-check
 
-Current version `0.2.21`.
+Current version `0.2.22`.
 
 **Check every row of a filing register for complete description, unique archive numbers, gap-free item numbers, schedule-conform retention terms and parseable creation dates — and get back a list of what is inconsistent, where, and what to fix.**
 

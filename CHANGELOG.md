@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [0.2.22] - 2026-12-14
+
+### Fixed
+
+- **`samples/quickstart/run.mjs --check` now performs the golden comparison the five READMEs promise.** The flag used to be accepted and silently ignored, so the documented command exited 0 without asserting anything. It now diffs against `samples/quickstart/expected/result.json`, prints `golden samples/quickstart/expected/result.json matches` / `quickstart ok`, and exits 1 on divergence; the new `tests/quickstart.test.ts` pins the `--json` equality and the `--check` exit code and output.
+
+### Changed
+
+- Docs: the Spanish, Portuguese and Hindi READMEs now state the current version like the Chinese and English ones, and the two duplicated `Última verificación: DeepSeek Harness.` / `अंतिम सत्यापन: DeepSeek Harness.` placeholder lines in each are gone. No API change.
+
+
 ## [0.2.21] - 2026-12-13
 
 ### Changed
@@ -132,5 +143,4 @@
 - Five-language READMEs hold the same section count and the same configuration keys.
 - Rule pack: 7 rules across AR-001..AR-007.
 - Licensed Apache-2.0.
-
 
