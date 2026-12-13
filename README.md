@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-hero-zh-light.webp" width="100%" alt="dsh-archive-check 横幅：左侧是插件名与价值说明；右侧是①归档登记表（档号、题名、保管期限、件号、形成日期，档号重复与件号缺号两格被标出）→②七条规则清单（AR-002/AR-004 差异、AR-005/AR-006 无差异、AR-001/AR-003/AR-007 未配置）→③判定卡（AR-004 第 3 行件号缺 3）与未执行清单；空 issues 不等于没问题，结论留给审核人">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-tool-card-2026-12-13.png" width="100%" alt="dsh-archive-check 真实工具结果卡片：DeepSeek Harness Web UI 中 archive_check 工具调用展开后的输入参数与真实输出">
 </picture>
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：DeepSeek Harness Web UI 对 <code>archive_check</code> 工具结果的真实渲染——会话由本插件的真实工具输出构造为 fixture，再由宿主读取与渲染，不是示意图。</sub>
 
 # dsh-archive-check
 
-当前版本 `0.2.20`。
+当前版本 `0.2.21`。
 
 **逐行核对归档登记表的著录完整性、档号唯一性、件号连续性、保管期限用词与形成日期——输出「哪一行、哪一栏、差什么」的清单。**
 
@@ -333,7 +334,7 @@ pnpm run check:readmes   # 五语 README 一致性
 node ../scripts/sync-shared.mjs dsh-archive-check   # 从 ../_shared 刷新 src/shared
 ```
 
-规则包是数据不是代码：改 `rules/*.yaml` 即切换规则集，无需动 TypeScript；规则包在加载期校验，而非被信任。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 画本地化 hero、手写 SVG 画结构图），可重复执行；本插件无 UI，结构图只用命令面 token、规则/字段/条款标识与简短英文注记。
+规则包是数据不是代码：改 `rules/*.yaml` 即切换规则集，无需动 TypeScript；规则包在加载期校验，而非被信任。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 画旧版本地化 hero、手写 SVG 画结构图），可重复执行；本插件无 UI，结构图只用命令面 token、规则/字段/条款标识与简短英文注记。hero 已换成真实工具结果卡片截图 `docs/assets/dsh-archive-check-tool-card-2026-12-13.png`（DSH dsh-v0.3.0-rc.1 Web UI 对真实工具输出的渲染）；程序化生成的旧 hero 横幅、流程图与演示图仍保留在 `docs/assets/` 供外链。
 
 Topics：`dsh`, `dsh-plugin`, `deepseek-harness`, `cordis`, `archive`
 

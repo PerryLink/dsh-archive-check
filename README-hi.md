@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-hero-en-light.webp" width="100%" alt="dsh-archive-check बैनर: बाईं ओर प्लगइन का नाम और मूल्य; दाईं ओर ① अभिलेख रजिस्टर (अभिलेख संख्या, शीर्षक, अवधि, मद संख्या, तिथि; दोहराई गई संख्या और छूटी मद संख्या चिह्नित) → ② सात नियमों की सूची (AR-002/AR-004 अंतर, AR-005/AR-006 कोई अंतर नहीं, AR-001/AR-003/AR-007 कॉन्फ़िगर नहीं) → ③ निष्कर्ष कार्ड (AR-004, पंक्ति 3, मद 3 छूटी) और न चलाई गई सूची; खाली अंतर-सूची का अर्थ «सब ठीक» नहीं, अंतिम निर्णय समीक्षक का">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-tool-card-2026-12-13.png" width="100%" alt="dsh-archive-check वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में archive_check कॉल विस्तृत रूप में, इनपुट आर्गुमेंट और असली आउटपुट के साथ">
 </picture>
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): DeepSeek Harness Web UI द्वारा <code>archive_check</code> टूल परिणाम का वास्तविक रेंडरिंग — सत्र इस प्लगइन के असली टूल आउटपुट से बने fixture से बनाया गया है और होस्ट द्वारा लोड किया गया, कोई mockup नहीं।</sub>
 
 # dsh-archive-check
 
@@ -338,7 +339,7 @@ pnpm run check:readmes   # पाँच-भाषा README संगति
 node ../scripts/sync-shared.mjs dsh-archive-check   # ../_shared से src/shared ताज़ा करें
 ```
 
-नियम-पैक डेटा है, कोड नहीं: नियम-सेट बदलने के लिए `rules/*.yaml` संपादित करें, TypeScript छूए बिना; पैक लोड के समय सत्यापित होता है, भरोसा नहीं किया जाता। README चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनते हैं (स्थानीयकृत hero के लिए Pillow, संरचना-आरेख के लिए हाथ से लिखा SVG) और सुरक्षित रूप से फिर चलाए जा सकते हैं; इस प्लगइन में UI नहीं है और संरचना-आरेख में केवल कमांड-सतह token, नियम/फ़ील्ड/अनुच्छेद पहचानकर्ता तथा संक्षिप्त अंग्रेज़ी टिप्पणियाँ आती हैं।
+नियम-पैक डेटा है, कोड नहीं: नियम-सेट बदलने के लिए `rules/*.yaml` संपादित करें, TypeScript छूए बिना; पैक लोड के समय सत्यापित होता है, भरोसा नहीं किया जाता। README चित्र [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनते हैं (पुराने स्थानीयकृत hero के लिए Pillow, संरचना-आरेख के लिए हाथ से लिखा SVG) और सुरक्षित रूप से फिर चलाए जा सकते हैं; इस प्लगइन में UI नहीं है और संरचना-आरेख में केवल कमांड-सतह token, नियम/फ़ील्ड/अनुच्छेद पहचानकर्ता तथा संक्षिप्त अंग्रेज़ी टिप्पणियाँ आती हैं। hero अब `docs/assets/dsh-archive-check-tool-card-2026-12-13.png` की वास्तविक टूल-परिणाम कार्ड तस्वीर है, जो DSH dsh-v0.3.0-rc.1 Web UI द्वारा इस प्लगइन के असली आउटपुट के रेंडर के बाद ली गई; प्रोग्रामेटिक रूप से बने पुराने hero बैनर, फ़्लो डायग्राम व डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में रहते हैं।
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `cordis`, `archive`
 

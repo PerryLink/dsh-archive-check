@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.21] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-archive-check-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `archive_check` output (AR-004 item-number continuity finding on `tests/fixtures/AR-004/AR-004-unsafe.json`, then the quickstart sample with 0 differences and 7 rules not run). `capture.json` and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors and assertions. The generated old hero banner, structure figure and demo images stay in `docs/assets/` for external deep links. No code/API change.
+
 ## [0.2.20] - 2026-12-13
 
 ### Changed

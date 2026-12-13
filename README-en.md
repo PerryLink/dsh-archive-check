@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-hero-en-light.webp" width="100%" alt="dsh-archive-check banner: left, the plugin name and its value; right, ① the filing register (archive no., title, retention, item no., date; the repeated archive number and the missing item number are marked) → ② the seven-rule checklist (AR-002/AR-004 diff, AR-005/AR-006 clean, AR-001/AR-003/AR-007 unset) → ③ the located finding card (AR-004, row 3, missing item 3) and the not-run list; an empty issue list is never all clear, and the verdict stays human">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-tool-card-2026-12-13.png" width="100%" alt="dsh-archive-check real tool-result card: the archive_check call expanded in the DeepSeek Harness Web UI, with its input arguments and the genuine output">
 </picture>
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the DeepSeek Harness Web UI rendering the <code>archive_check</code> tool result(s) — the session is a fixture built from this plugin's genuine tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-archive-check
 
-Current version `0.2.20`.
+Current version `0.2.21`.
 
 **Check every row of a filing register for complete description, unique archive numbers, gap-free item numbers, schedule-conform retention terms and parseable creation dates — and get back a list of what is inconsistent, where, and what to fix.**
 
@@ -365,7 +366,7 @@ pnpm run check:readmes   # five-language README consistency
 node ../scripts/sync-shared.mjs dsh-archive-check   # refresh src/shared from ../_shared
 ```
 
-The rule pack is data, not code: edit `rules/*.yaml` to switch the rule set without touching TypeScript; the pack is validated on load, not trusted. README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow for the localized hero, a hand-written SVG for the structure figure) and can be re-run safely; this plugin has no UI, and the structure figure uses command-surface tokens, rule/field/clause identifiers and short English captions only.
+The rule pack is data, not code: edit `rules/*.yaml` to switch the rule set without touching TypeScript; the pack is validated on load, not trusted. README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow for the older localized hero, a hand-written SVG for the structure figure) and can be re-run safely; this plugin has no UI, and the structure figure uses command-surface tokens, rule/field/clause identifiers and short English captions only. The hero is now a real tool-result-card screenshot, `docs/assets/dsh-archive-check-tool-card-2026-12-13.png`, captured from the DSH dsh-v0.3.0-rc.1 Web UI rendering the plugin's genuine tool output; the generated old hero banner, flow diagram and demo images stay in `docs/assets/` for external deep links.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `cordis`, `archive`
 

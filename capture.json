@@ -16,5 +16,46 @@
     "gifSeconds": 4
   },
   "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "illustrativeNote": "Illustrative mockups labelled as such are rendered from real command output, not screenshots. The hero is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from this plugin's genuine archive_check output, rendered by the live DSH dsh-v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "heroRealCapture": "docs/assets/dsh-archive-check-tool-card-2026-12-13.png",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-archive-check-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T11:43:31Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-archive-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures/toolview-archive-20261213/session.v4.jsonl",
+      "tool": "archive_check",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures/spec-archive.json",
+      "session_builder": "00-live/fleet-2026-12-13/assets/toolview-capture/make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node capture-real.mjs <token-url-file> toolview-archive-20261213 archive_check docs/assets/dsh-archive-check-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"archive_check\"]",
+        "card_state_ok": "[data-tool=\"archive_check\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"archive_check\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "locator([data-tool=\"archive_check\"]) count == 2",
+        "expanded card data-state == \"ok\"",
+        "expanded card innerText contains \"archive_check\"",
+        "expanded card output contains \"# dsh-archive-check 检查结果\"",
+        "expanded card output contains \"统计：错误 0 · 提示 1 · 参考 0\"",
+        "expanded card output contains \"### warn（1 条）\"",
+        "second card runs the quickstart sample (0 differences, 7 checks not run)",
+        "final assistant reply rendered below the cards"
+      ],
+      "image_sha256": "db9d350ded88a4f2a4a6b78191e4a28afebcc8c71c633218e0de9e9fa2ce508a",
+      "image_bytes": 126874,
+      "alt": "dsh-archive-check real tool-result card: the archive_check call opened in the DeepSeek Harness Web UI, showing the AR-004 item-number finding report",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering archive_check from a fixture session built with the tool's real output, run twice — first on tests/fixtures/AR-004/AR-004-unsafe.json (expanded: 1 warn, item number 2 missing from range 1~3; 6 checks not run) and then on the quickstart sample (0 differences, 7 checks not run — an empty issue list is not all clear). Not a mockup."
+    }
+  ]
 }

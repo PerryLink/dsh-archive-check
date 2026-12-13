@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-hero-en-light.webp" width="100%" alt="Banner de dsh-archive-check: a la izquierda, el nombre y el valor; a la derecha, ① el registro de archivo (n.º de archivo, título, plazo, n.º de pieza, fecha; se marcan el número repetido y el número de pieza ausente) → ② la lista de siete reglas (AR-002/AR-004 diferencia, AR-005/AR-006 sin diferencia, AR-001/AR-003/AR-007 sin configurar) → ③ la tarjeta de hallazgo (AR-004, fila 3, falta la pieza 3) y la lista de no ejecutadas; una lista de diferencias vacía no significa que todo esté bien y el veredicto queda en manos de la persona revisora">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-tool-card-2026-12-13.png" width="100%" alt="dsh-archive-check, tarjeta real de resultado de herramienta: la llamada archive_check expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la salida real">
 </picture>
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): la interfaz web de DeepSeek Harness renderizando el resultado de <code>archive_check</code> — la sesión es un fixture construido con la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-archive-check
 
@@ -339,7 +340,7 @@ pnpm run check:readmes   # consistencia de los README en cinco idiomas
 node ../scripts/sync-shared.mjs dsh-archive-check   # refresca src/shared desde ../_shared
 ```
 
-El paquete de reglas es dato, no código: edita `rules/*.yaml` para cambiar el conjunto de reglas sin tocar TypeScript; el paquete se valida al cargar, no se confía en él. Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para el hero localizado y un SVG escrito a mano para la figura de estructura) y pueden reejecutarse sin riesgo; este plugin no tiene UI y la figura de estructura solo usa tokens de la superficie de comandos, identificadores de reglas/campos/cláusulas y breves leyendas en inglés.
+El paquete de reglas es dato, no código: edita `rules/*.yaml` para cambiar el conjunto de reglas sin tocar TypeScript; el paquete se valida al cargar, no se confía en él. Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para el hero localizado anterior y un SVG escrito a mano para la figura de estructura) y pueden reejecutarse sin riesgo; este plugin no tiene UI y la figura de estructura solo usa tokens de la superficie de comandos, identificadores de reglas/campos/cláusulas y breves leyendas en inglés. El hero es ahora una captura real de la tarjeta de resultado, `docs/assets/dsh-archive-check-tool-card-2026-12-13.png`, tomada de la interfaz web de DSH dsh-v0.3.0-rc.1 al renderizar la salida real de la herramienta; el banner antiguo, el diagrama de flujo y las imágenes de demostración generados siguen en `docs/assets/` para enlaces externos.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `cordis`, `archive`
 
