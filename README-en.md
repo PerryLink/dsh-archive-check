@@ -7,7 +7,7 @@
 
 # dsh-archive-check
 
-Current version `0.2.19`.
+Current version `0.2.20`.
 
 **Check every row of a filing register for complete description, unique archive numbers, gap-free item numbers, schedule-conform retention terms and parseable creation dates — and get back a list of what is inconsistent, where, and what to fix.**
 
@@ -317,6 +317,14 @@ Three corrections shaped this pack and are recorded in its header:
 3. **No universal retention table exists.** Each institution compiles its own schedule and has it approved, and an enterprise's figures are a statutory minimum rather than a ceiling.
 
 The full clause-verification report, including the sources that were checked and rejected, is in `rules/evidence/clause-verification.md`.
+
+## What it does not do
+
+- **It does not issue a compliance, legal, or audit verdict.** The report lists only the discrepancies it can point to line by line inside the material, with their stated basis. It does not assign responsibility. The conclusion stays with the reviewer.
+- **It does not use the network, call a model, or upload material.** All checking runs locally against the bundled rule pack, and it reads nothing beyond the input you point it at.
+- **It does not modify the source material.** Input is treated as read-only: no writing back, no renaming, no deletion, and no edit to any column of your original table.
+- **It covers only declared clauses and configured thresholds.** Anything the rule pack does not state is out of scope; a rule whose configuration is missing, whose fields are missing, or that is disabled goes into `skipped` with a stated reason instead of being treated as a pass.
+- **It accepts JSON or YAML ledgers only.** It does not parse Excel workbooks, PDFs, or scanned images, and it does no OCR — convert such material to JSON or YAML first.
 
 ## Compatibility
 

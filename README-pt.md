@@ -292,6 +292,14 @@ Três correções deram forma a este pacote e ficam registadas no seu cabeçalho
 
 O relatório completo de verificação de cláusulas, incluindo as fontes revistas e rejeitadas, está em `rules/evidence/clause-verification.md`.
 
+## O que ele não faz
+
+- **Não emite parecer de conformidade, jurídico nem de auditoria.** O relatório apenas lista as divergências que consegue apontar linha a linha dentro do material, com o fundamento declarado. Não atribui responsabilidade. A conclusão não é do plugin: fica com quem revisa.
+- **Não acessa a rede, não chama modelos nem envia materiais.** Toda a conferência roda localmente com o pacote de regras incluído e não lê nada além da entrada que você indicar.
+- **Não altera o material original.** A entrada é tratada como somente leitura: não grava de volta, não renomeia, não exclui e não mexe em nenhuma coluna da sua tabela original.
+- **Cobre apenas as cláusulas declaradas e os critérios configurados.** O que o pacote de regras não declara fica fora; se faltar configuração ou campos, ou se a regra estiver desativada, o item vai para `skipped` com o motivo declarado, em vez de ser dado como aprovado.
+- **Aceita apenas livros em JSON ou YAML.** Não interpreta planilhas do Excel, PDFs nem imagens digitalizadas e não faz OCR — converta antes esse material para JSON ou YAML.
+
 ## Compatibilidade
 
 | Superfície | Estado |

@@ -292,6 +292,14 @@ Tres correcciones dieron forma a este paquete y quedaron registradas en su cabec
 
 El informe completo de verificación de cláusulas, incluidas las fuentes revisadas y descartadas, está en `rules/evidence/clause-verification.md`.
 
+## Lo que no hace
+
+- **No emite un dictamen de cumplimiento, legal ni de auditoría.** El informe solo enumera las discrepancias que puede señalar línea por línea dentro del material, con su fundamento. No atribuye responsabilidades. La conclusión no la da el plugin: queda para quien revisa.
+- **No accede a la red, no invoca modelos ni sube materiales.** Toda la comprobación se ejecuta localmente con el paquete de reglas incluido y no lee nada más allá de la entrada que le indiques.
+- **No modifica el material original.** La entrada se trata como de solo lectura: no escribe de vuelta, no renombra, no borra y no altera ninguna columna de tu tabla original.
+- **Solo cubre las cláusulas declaradas y los criterios configurados.** Lo que el paquete de reglas no declara queda fuera; si falta la configuración o los campos, o la regla está desactivada, el punto va a `skipped` con el motivo indicado en lugar de darse por bueno.
+- **Solo acepta libros en JSON o YAML.** No interpreta hojas de Excel, PDF ni imágenes escaneadas y no hace OCR: convierte antes ese material a JSON o YAML.
+
 ## Compatibilidad
 
 | Superficie | Estado |
