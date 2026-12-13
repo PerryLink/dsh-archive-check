@@ -7,7 +7,7 @@
 
 # dsh-archive-check
 
-当前版本 `0.2.18`。
+当前版本 `0.2.19`。
 
 **逐行核对归档登记表的著录完整性、档号唯一性、件号连续性、保管期限用词与形成日期——输出「哪一行、哪一栏、差什么」的清单。**
 
@@ -40,9 +40,9 @@ dsh plugin --profile <name> add dsh-archive-check
 
 ## 它是什么
 
-![dsh-archive-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-demo.gif)
+![dsh-archive-check 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-archive-check` 读取一份归档登记表——登记表自带的栏目逐条列出，加上它所覆盖的全宗与年度——核对登记表自身可以机械判定的事项：每条是否填写了本机构配置的著录栏目、档号在同一登记范围内是否唯一、件号是否连续无缺号、保管期限是否使用本机构期限表的用词、形成日期是否可解析并与登记年度一致，以及是否报出已过本机构配置移交期限的条目。你交出原始材料（表格、清单或文书；Excel 可先转成 JSON/YAML，对话里也能代转），它返回一份「哪一行、哪一栏、差什么」的差异清单。它不下合规结论、不认定责任、不替代审核人，也绝不修改原件。
 

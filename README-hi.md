@@ -49,9 +49,9 @@ dsh plugin --profile <name> add dsh-archive-check
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-flow-v5-light.svg" width="100%" alt="dsh-archive-check संरचना: बाईं ओर सात नियम, हर एक के साथ वह फ़ील्ड जो वह पढ़ता है, मुख्य रूप से उद्धृत अनुच्छेद और आधार का प्रकार; दाईं ओर पाँच दस्तावेज़ और उनके ग्यारह शब्दशः अनुच्छेद; ठोस रेखाएँ मुख्य आधार और बिंदुदार रेखाएँ अतिरिक्त आधार हैं; आधार का प्रकार गंभीरता की सीमा तय करता है; एक रन में AR-002/AR-004 अंतर, AR-005/AR-006 कोई अंतर नहीं और AR-001/AR-003/AR-007 कॉन्फ़िगर नहीं; हर अंतर के साथ पंक्ति, स्तंभ और अनुच्छेद, और हर न चली जाँच का कारण">
 </picture>
 
-![dsh-archive-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-demo.gif)
+![dsh-archive-check का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
 
 ## तीन चरणों में शुरुआत
 

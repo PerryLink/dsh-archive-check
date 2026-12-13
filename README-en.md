@@ -7,7 +7,7 @@
 
 # dsh-archive-check
 
-Current version `0.2.18`.
+Current version `0.2.19`.
 
 **Check every row of a filing register for complete description, unique archive numbers, gap-free item numbers, schedule-conform retention terms and parseable creation dates — and get back a list of what is inconsistent, where, and what to fix.**
 
@@ -120,9 +120,9 @@ register (fonds · year · items) ──archive_check──▶ rule pack AR-001�
 
 ### Examples
 
-![dsh-archive-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-demo.gif)
+![dsh-archive-check: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 These are the plugin's real entry points; install once, then call one.
 
