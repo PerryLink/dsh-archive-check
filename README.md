@@ -1,10 +1,10 @@
 <div align="center">
 
 <picture>
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-tool-card-2026-12-13.png" width="100%" alt="dsh-archive-check 真实工具结果卡片：DeepSeek Harness Web UI 中 archive_check 工具调用展开后的输入参数与真实输出">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-tool-card-2026-12-14.png" width="100%" alt="dsh-archive-check 真实工具结果卡片：DeepSeek Harness Web UI 中 archive_check 工具调用展开后的输入参数与真实输出">
 </picture>
 
-<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：DeepSeek Harness Web UI 对 <code>archive_check</code> 工具结果的真实渲染——会话由本插件的真实工具输出构造为 fixture，再由宿主读取与渲染，不是示意图。</sub>
+<sub>真实截图（2026-12-14，DSH <code>dsh-v0.3.0-rc.2</code>）：DeepSeek Harness Web UI 对 <code>archive_check</code> 工具结果的真实渲染——会话由本插件的真实工具输出构造为 fixture，再由宿主读取与渲染，不是示意图。</sub>
 
 # dsh-archive-check
 
@@ -14,7 +14,7 @@
 
 面向档案员与办公室文秘的 DeepSeek Harness 检查插件：规则包逐条引用法规原文，只列材料与条款之间的字面差异，不下合规结论、不认定责任、不改原件。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.2`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -162,6 +162,8 @@ dsh plugin --profile <name> add dsh-archive-check
 | 形成日期写成「二〇二六年三月十五日」，读得出来吗？ | 读不出来。`AR-005` 会报「无法解析」，这与「年度与登记年度不一致」是两条不同的信息，对应两种不同的改法。跨年度归档是允许的，本条不判断该文件应归入哪一年。 |
 | 移交期限到没到，插件是怎么算的？ | `AR-007` 把每条的形成日期与本机构配置的 `transferAfterYears` 相比，只报出按该年限是否已经到期。该参数出厂为 `0`，表示未配置，因此在配置之前本条会把自己报进 `skipped`；把 `requireFormedAt` 设为 `true` 时，缺少形成日期的条目会单独报出，因为无从推算到期日。本条不判断是否应当延长或提前移交。 |
 
+- **报告附带解析提示** —— 工具输出还包含 `warnings` 字段（ReportView 与 `reportJson` 均带），汇集材料读取阶段的非致命提示（未知列名、无法解析的时间戳、缺字段等）；没有提示时是空数组。
+
 ## 配置
 
 全部可调参数都在 `src/config.ts` 的 Schemastery schema 中，只改 `cordis.yml` 即可生效，无需改代码；逐条阈值在 `rules/` 下的规则库文件里。全部配置键即下表 5 个；规则级参数见表后。
@@ -215,7 +217,7 @@ peer 范围覆盖 `0.1.x` 与 `0.2.x`；若你的运行时在其之外，可显�
 <details>
 <summary>一整年的登记表或整个目录批量核，跑得动吗？</summary>
 
-工具在 `native` 与 `ptc` 两种模式下都可用；批量校验整个目录时建议 `ptc`，schema 成本只付一次。全部计算都是对输入字符串做墙上时钟运算，不做时区换算。
+工具在 `native` 与 `ptc` 两种模式下都可用；批量校验整个目录时建议 `ptc`，schema 成本只付一次。全部计算都是对输入字符串做墙上时钟运算，不做时区换算；仅“核对日”按运行环境的本地时区取当天日期。
 
 </details>
 
@@ -299,7 +301,7 @@ items:
 
 | 项目 | 状态 |
 |---|---|
-| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。已声明 `engines.dsh`：`>=0.2.1-0 <0.3.0`，0.2.1 起由宿主单独裁决 |
+| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。已声明 `engines.dsh`：`>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`，0.2.1 起由宿主单独裁决 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 全平台（纯 ESM；无原生代码、无联网、不调用模型） |
 | 工具模式 | `native` / `ptc` 均可；批量校验整个目录时建议 `ptc`，schema 成本只付一次 |
@@ -313,7 +315,7 @@ items:
 - **插件装上了但工具不出现。** 确认 `main` 指向 `lib/index.mjs` 且 `pnpm run build` 已生成该文件；`main` 写错会让加载器静默跳过该条目。
 - **`dsh plugin add` 以不兼容为由拒绝。** peer 范围覆盖 `0.1.x` 与 `0.2.x`；若运行时在其之外，可显式豁免：`dsh plugin --profile <name> allow-version dsh-archive-check@0.1.0 --dsh-version <runtime> --accept-risk`
 - **`check` 报 `manifest-peers` 失败。** 静态检查器比对的是一份早于 0.2 世代的硬编码 peer 范围；安装期的 peer 校验以运行时为准，声明的范围才是正确的。这是 `dsh-plugin-dev` 的已知上游问题。
-- **时间看起来偏移。** 全部计算都是对输入字符串做墙上时钟运算，不做时区换算。
+- **时间看起来偏移。** 全部计算都是对输入字符串做墙上时钟运算，不做时区换算；仅“核对日”按运行环境的本地时区取当天日期。
 
 ## 生态与质量
 
@@ -334,7 +336,7 @@ pnpm run check:readmes   # 五语 README 一致性
 node ../scripts/sync-shared.mjs dsh-archive-check   # 从 ../_shared 刷新 src/shared
 ```
 
-规则包是数据不是代码：改 `rules/*.yaml` 即切换规则集，无需动 TypeScript；规则包在加载期校验，而非被信任。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 画旧版本地化 hero、手写 SVG 画结构图），可重复执行；本插件无 UI，结构图只用命令面 token、规则/字段/条款标识与简短英文注记。hero 已换成真实工具结果卡片截图 `docs/assets/dsh-archive-check-tool-card-2026-12-13.png`（DSH dsh-v0.3.0-rc.1 Web UI 对真实工具输出的渲染）；程序化生成的旧 hero 横幅、流程图与演示图仍保留在 `docs/assets/` 供外链。
+规则包是数据不是代码：改 `rules/*.yaml` 即切换规则集，无需动 TypeScript；规则包在加载期校验，而非被信任。README 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow 画旧版本地化 hero、手写 SVG 画结构图），可重复执行；本插件无 UI，结构图只用命令面 token、规则/字段/条款标识与简短英文注记。hero 已换成真实工具结果卡片截图 `docs/assets/dsh-archive-check-tool-card-2026-12-14.png`（DSH dsh-v0.3.0-rc.2 Web UI 对真实工具输出的渲染）；程序化生成的旧 hero 横幅、流程图与演示图仍保留在 `docs/assets/` 供外链。
 
 Topics：`dsh`, `dsh-plugin`, `deepseek-harness`, `cordis`, `archive`
 

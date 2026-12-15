@@ -23,14 +23,14 @@ describe('bundled quickstart', () => {
     expect(expected.tool).toBe('archive_check')
     expect(expected.issueCount).toBe(0)
     expect(expected.summary).toEqual({ error: 0, warn: 0, info: 0 })
-    expect(expected.skippedCount).toBe(7)
+    expect(expected.skippedCount).toBe(4)
   })
 
   test('--check asserts the golden result and reports ok', () => {
     const result = run('--check')
     assert.equal(result.status, 0, result.stderr || result.stdout)
     expect(result.stdout).toContain('archive_check: 0 issue(s) — error 0, warn 0, info 0')
-    expect(result.stdout).toContain('skipped: 7')
+    expect(result.stdout).toContain('skipped: 4')
     expect(result.stdout).toContain('golden samples/quickstart/expected/result.json matches')
     expect(result.stdout).toContain('quickstart ok')
   })

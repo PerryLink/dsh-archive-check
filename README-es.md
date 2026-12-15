@@ -1,10 +1,10 @@
 <div align="center">
 
 <picture>
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-tool-card-2026-12-13.png" width="100%" alt="dsh-archive-check, tarjeta real de resultado de herramienta: la llamada archive_check expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la salida real">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-tool-card-2026-12-14.png" width="100%" alt="dsh-archive-check, tarjeta real de resultado de herramienta: la llamada archive_check expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la salida real">
 </picture>
 
-<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): la interfaz web de DeepSeek Harness renderizando el resultado de <code>archive_check</code> — la sesión es un fixture construido con la salida real de la herramienta y cargado por el host, no un mockup.</sub>
+<sub>Captura real (2026-12-14, DSH <code>dsh-v0.3.0-rc.2</code>): la interfaz web de DeepSeek Harness renderizando el resultado de <code>archive_check</code> — la sesión es un fixture construido con la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-archive-check
 
@@ -14,7 +14,7 @@ Versión actual `0.2.22`.
 
 Un plugin de comprobación de archivos para DeepSeek Harness, hecho para archiveros y personal de oficina: el paquete de reglas cita la normativa literalmente, solo señala diferencias literales frente a las cláusulas citadas, y nunca decide conformidad, nunca atribuye responsabilidad y nunca toca el original.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.2` (2026-12-12).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -162,6 +162,8 @@ Salida:
 | El 形成日期 figura como 「二〇二六年三月十五日」. ¿Se lee? | No. `AR-005` lo informa como «no se puede analizar», que es un mensaje distinto del de una fecha cuyo año no coincide con el año del registro: apuntan a correcciones diferentes. Archivar entre años está permitido, y la regla no decide en qué año debería figurar un documento. |
 | ¿Cómo sabe la comprobación que ya toca transferir? | `AR-007` compara el 形成日期 de cada asiento con el `transferAfterYears` que usted configure e informa solo de si ese plazo ya venció según los años fijados. El parámetro sale de fábrica como `0`, es decir, sin configurar, así que la regla se declara en `skipped` hasta que usted lo fije; con `requireFormedAt: true` también se informa por separado de los asientos sin 形成日期, porque no hay fecha desde la que calcular el vencimiento. La regla no juzga si la transferencia debería adelantarse o aplazarse. |
 
+- **Los informes incluyen avisos de lectura** — la salida de la herramienta también trae un campo `warnings` (en la vista y en `reportJson`) con avisos no fatales al leer el material (columnas desconocidas, fechas y horas ilegibles, campos ausentes, etc.); es un arreglo vacío si no hay ninguno.
+
 ## Configuración
 
 Todos los parámetros ajustables viven en el esquema Schemastery de `src/config.ts`, por lo que se cambian desde `cordis.yml` sin tocar el código; los umbrales por regla están en el paquete de reglas bajo `rules/`. Las cinco claves de la tabla son la lista completa; los parámetros por regla vienen después.
@@ -303,7 +305,7 @@ El informe completo de verificación de cláusulas, incluidas las fuentes revisa
 
 | Superficie | Estado |
 |---|---|
-| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.3.0` y el host lo aplica desde 0.2.1 |
+| Harness | Rango de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificado para aceptar tanto `0.2.0-rc.2` como `0.2.1-rc.2`. `engines.dsh` se declara como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` y el host lo aplica desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sin código nativo, sin red, sin llamada al modelo) |
 | Modo de herramienta | Funciona en `native` y `ptc`; para un año de registros usa `ptc` |
@@ -338,7 +340,7 @@ pnpm run check:readmes   # consistencia de los README en cinco idiomas
 node ../scripts/sync-shared.mjs dsh-archive-check   # refresca src/shared desde ../_shared
 ```
 
-El paquete de reglas es dato, no código: edita `rules/*.yaml` para cambiar el conjunto de reglas sin tocar TypeScript; el paquete se valida al cargar, no se confía en él. Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para el hero localizado anterior y un SVG escrito a mano para la figura de estructura) y pueden reejecutarse sin riesgo; este plugin no tiene UI y la figura de estructura solo usa tokens de la superficie de comandos, identificadores de reglas/campos/cláusulas y breves leyendas en inglés. El hero es ahora una captura real de la tarjeta de resultado, `docs/assets/dsh-archive-check-tool-card-2026-12-13.png`, tomada de la interfaz web de DSH dsh-v0.3.0-rc.1 al renderizar la salida real de la herramienta; el banner antiguo, el diagrama de flujo y las imágenes de demostración generados siguen en `docs/assets/` para enlaces externos.
+El paquete de reglas es dato, no código: edita `rules/*.yaml` para cambiar el conjunto de reglas sin tocar TypeScript; el paquete se valida al cargar, no se confía en él. Las imágenes del README se generan programáticamente con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow para el hero localizado anterior y un SVG escrito a mano para la figura de estructura) y pueden reejecutarse sin riesgo; este plugin no tiene UI y la figura de estructura solo usa tokens de la superficie de comandos, identificadores de reglas/campos/cláusulas y breves leyendas en inglés. El hero es ahora una captura real de la tarjeta de resultado, `docs/assets/dsh-archive-check-tool-card-2026-12-14.png`, tomada de la interfaz web de DSH dsh-v0.3.0-rc.2 al renderizar la salida real de la herramienta; el banner antiguo, el diagrama de flujo y las imágenes de demostración generados siguen en `docs/assets/` para enlaces externos.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `cordis`, `archive`
 

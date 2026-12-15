@@ -1,10 +1,10 @@
 <div align="center">
 
 <picture>
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-tool-card-2026-12-13.png" width="100%" alt="dsh-archive-check real tool-result card: the archive_check call expanded in the DeepSeek Harness Web UI, with its input arguments and the genuine output">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-archive-check/main/docs/assets/dsh-archive-check-tool-card-2026-12-14.png" width="100%" alt="dsh-archive-check real tool-result card: the archive_check call expanded in the DeepSeek Harness Web UI, with its input arguments and the genuine output">
 </picture>
 
-<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the DeepSeek Harness Web UI rendering the <code>archive_check</code> tool result(s) — the session is a fixture built from this plugin's genuine tool output and loaded by the host, not a mockup.</sub>
+<sub>Real screenshot (2026-12-14, DSH <code>dsh-v0.3.0-rc.2</code>): the DeepSeek Harness Web UI rendering the <code>archive_check</code> tool result(s) — the session is a fixture built from this plugin's genuine tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-archive-check
 
@@ -14,7 +14,7 @@ Current version `0.2.22`.
 
 An archive checker plugin for DeepSeek Harness, built for archivists and office clerks: the rule pack quotes its regulations verbatim, reports only literal differences against the cited clauses, and never decides compliance, never assigns liability, never touches your original.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.2` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -162,6 +162,8 @@ Output:
 | The creation date is written out in Chinese numerals. Will that be read? | No. `AR-005` reports it as "cannot parse", which is a different message from a date whose year disagrees with the register's year — the two point at different corrections. Filing across year boundaries is allowed, and the rule does not decide which year a document should be filed under. |
 | How does the check know that a transfer is due? | `AR-007` compares each item's creation date with the `transferAfterYears` you configure and reports only whether that deadline has already passed under the years you set. The parameter ships as `0`, meaning unconfigured, so the rule reports itself in `skipped` until you set it; with `requireFormedAt: true`, items that have no creation date are reported separately, because no due date can be worked out from a missing date. The rule does not judge whether a transfer should be brought forward or postponed. |
 
+- **Reports include parser warnings** — the tool output also carries a `warnings` field (in both the ReportView and `reportJson`) collecting non-fatal notes from reading the material (unknown columns, unparseable timestamps, missing fields, and so on); it is an empty array when there are none.
+
 ## Configuration
 
 Every tunable lives in the Schemastery schema in `src/config.ts`, so it can be changed from `cordis.yml` without editing code; per-rule thresholds live in the rule pack under `rules/`. The five keys below are the complete list; rule-level parameters follow.
@@ -215,7 +217,7 @@ The peer range covers the `0.1.x` and `0.2.x` lines; if your runtime sits outsid
 <details>
 <summary>Can it handle a full year of registers or a whole directory in bulk?</summary>
 
-The tool works in both `native` and `ptc` mode; for a year's worth of registers use `ptc`, so the schema cost is paid once. All arithmetic is wall-clock over the input strings, with no timezone conversion.
+The tool works in both `native` and `ptc` mode; for a year's worth of registers use `ptc`, so the schema cost is paid once. All arithmetic is wall-clock over the input strings, with no timezone conversion; only "today" is taken from the local date of the runtime.
 
 </details>
 
@@ -331,7 +333,7 @@ The full clause-verification report, including the sources that were checked and
 
 | Surface | Status |
 |---|---|
-| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.3.0` and is enforced by the host since 0.2.1 |
+| Harness | Peer range `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verified to accept both `0.2.0-rc.2` and `0.2.1-rc.2`. `engines.dsh` is declared as `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` and is enforced by the host since 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Platforms | All (plain ESM; no native code, no network, no model call) |
 | Tool mode | Works in `native` and `ptc`; for a year's registers use `ptc` |
@@ -345,7 +347,7 @@ The full clause-verification report, including the sources that were checked and
 - **The plugin installs but the tool never appears.** Check that `main` resolves to `lib/index.mjs` and that `pnpm run build` produced it; a wrong `main` makes the loader skip the entry silently.
 - **`dsh plugin add` refuses the package as incompatible.** The peer range covers `0.1.x` and `0.2.x`; if your runtime sits outside it, grant an explicit exemption: `dsh plugin --profile <name> allow-version dsh-archive-check@0.1.0 --dsh-version <runtime> --accept-risk`
 - **`check` reports `manifest-peers` as failed.** The static checker compares against a hard-coded peer range that predates the 0.2 line. The runtime enforces peer compatibility at install time, so the declared range is the correct one; this is a known upstream issue in `dsh-plugin-dev`.
-- **Times look shifted.** All arithmetic is wall-clock over the input strings, with no timezone conversion.
+- **Times look shifted.** All arithmetic is wall-clock over the input strings, with no timezone conversion; only "today" is taken from the local date of the runtime.
 
 ## Ecosystem and quality
 
@@ -366,7 +368,7 @@ pnpm run check:readmes   # five-language README consistency
 node ../scripts/sync-shared.mjs dsh-archive-check   # refresh src/shared from ../_shared
 ```
 
-The rule pack is data, not code: edit `rules/*.yaml` to switch the rule set without touching TypeScript; the pack is validated on load, not trusted. README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow for the older localized hero, a hand-written SVG for the structure figure) and can be re-run safely; this plugin has no UI, and the structure figure uses command-surface tokens, rule/field/clause identifiers and short English captions only. The hero is now a real tool-result-card screenshot, `docs/assets/dsh-archive-check-tool-card-2026-12-13.png`, captured from the DSH dsh-v0.3.0-rc.1 Web UI rendering the plugin's genuine tool output; the generated old hero banner, flow diagram and demo images stay in `docs/assets/` for external deep links.
+The rule pack is data, not code: edit `rules/*.yaml` to switch the rule set without touching TypeScript; the pack is validated on load, not trusted. README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow for the older localized hero, a hand-written SVG for the structure figure) and can be re-run safely; this plugin has no UI, and the structure figure uses command-surface tokens, rule/field/clause identifiers and short English captions only. The hero is now a real tool-result-card screenshot, `docs/assets/dsh-archive-check-tool-card-2026-12-14.png`, captured from the DSH dsh-v0.3.0-rc.2 Web UI rendering the plugin's genuine tool output; the generated old hero banner, flow diagram and demo images stay in `docs/assets/` for external deep links.
 
 Topics: `dsh`, `dsh-plugin`, `deepseek-harness`, `cordis`, `archive`
 

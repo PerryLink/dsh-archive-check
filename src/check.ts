@@ -15,7 +15,7 @@
 import { disabledAsSkipped, formatBasis } from './shared/rules.ts'
 import { paramNumber, paramStrings, ruleById } from './shared/ruleset.ts'
 import { issueId, makeReport } from './shared/report.ts'
-import { addDays, parseWallClock } from './shared/datetime.ts'
+import { localDate, parseWallClock } from './shared/datetime.ts'
 import { parseRetention } from './model.ts'
 import type { Issue, Locator, Report, Skipped } from './shared/report.ts'
 import type { Ruleset } from './shared/rules.ts'
@@ -293,21 +293,24 @@ function checkTransferDue(context: RuleContext): void {
     )
     return
   }
-  if (rule.params.requireFormedAt === true && context.input.items.every((item) => item.formedAt === undefined)) {
-    context.add(
-      ruleId,
-      {},
-      '按本机构配置需要核对移交期限，但材料中没有形成日期列',
-      '推算移交到期日需要形成日期',
-      '提供形成日期列，或关闭 requireFormedAt',
-    )
+  if (rule.params.requireFormedAt === true) {
+    for (const item of context.input.items) {
+      if (item.formedAt !== undefined) continue
+      context.add(
+        ruleId,
+        locatorOf(item, '形成日期'),
+        `第 ${item.row} 行没有形成日期，无法推算移交到期日`,
+        '按本机构配置，形成日期是推算移交期限的前提',
+        '补填形成日期，或关闭 requireFormedAt',
+      )
+    }
   }
   const formed = context.input.items.filter((item) => item.formedAt !== undefined)
   if (formed.length === 0) {
     context.skip(ruleId, '材料中没有形成日期列，无法推算移交到期日')
     return
   }
-  const cutoff = addDays(context.options.checkedAt.slice(0, 10), -years * 365)
+  const cutoff = yearsAgo(localDate(context.options.checkedAt), years)
   for (const item of formed) {
     const parsed = parseWallClock(item.formedAt ?? '')
     if (parsed === undefined) continue
@@ -315,22 +318,39 @@ function checkTransferDue(context: RuleContext): void {
     context.add(
       ruleId,
       locatorOf(item, '形成日期'),
-      `第 ${item.row} 行形成日期 ${parsed.date} 距核对日已满 ${years} 年（按 ${years}×365 天推算）`,
+      `第 ${item.row} 行形成日期 ${parsed.date} 距核对日已满 ${years} 年（按日历年计算）`,
       `自档案形成之日起满 ${years} 年即应向有关国家档案馆移交`,
       '核对是否已办理移交或已获准延长；本条只按配置年限推算到期，不判断是否应当延长或提前移交',
     )
   }
 }
 
-const CHECKERS: readonly ((context: RuleContext) => void)[] = [
-  checkDescriptiveCompleteness,
-  checkReferenceUnique,
-  checkRetentionTerm,
-  checkSequence,
-  checkFormedAt,
-  checkHeader,
-  checkTransferDue,
+const CHECKERS: readonly { rules: readonly string[]; run: (context: RuleContext) => void }[] = [
+  { rules: ['AR-001'], run: checkDescriptiveCompleteness },
+  { rules: ['AR-002'], run: checkReferenceUnique },
+  { rules: ['AR-003'], run: checkRetentionTerm },
+  { rules: ['AR-004'], run: checkSequence },
+  { rules: ['AR-005'], run: checkFormedAt },
+  { rules: ['AR-006'], run: checkHeader },
+  { rules: ['AR-007'], run: checkTransferDue },
 ]
+
+/**
+ * Date N calendar years before a YYYY-MM-DD date.
+ *
+ * "满 N 年" is a calendar-year deadline, not N*365 days: a 20-year period spans
+ * five leap days, so N*365 would declare the deadline reached several days early.
+ */
+function yearsAgo(date: string, years: number): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date)
+  if (match === null) return date
+  const year = Number.parseInt(match[1] as string, 10) - years
+  const month = Number.parseInt(match[2] as string, 10)
+  const day = Number.parseInt(match[3] as string, 10)
+  const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate()
+  const clamped = Math.min(day, lastDay)
+  return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(clamped).padStart(2, '0')}`
+}
 
 /**
  * Run the whole rule pack against one filing register.
@@ -359,7 +379,19 @@ export function runCheck(input: ArchiveInput, ruleset: Ruleset, options: CheckOp
     },
   }
 
-  for (const checker of CHECKERS) checker(context)
+  const active = (ruleId: string): boolean => !disabled.has(ruleId) && (only.size === 0 || only.has(ruleId))
+  const rawAdd = context.add
+  context.add = (ruleId, locator, found, expected, fix) => {
+    if (active(ruleId)) rawAdd(ruleId, locator, found, expected, fix)
+  }
+  const rawSkip = context.skip
+  context.skip = (ruleId, reason) => {
+    if (active(ruleId)) rawSkip(ruleId, reason)
+  }
+  for (const checker of CHECKERS) {
+    if (!checker.rules.some(active)) continue
+    checker.run(context)
+  }
 
   const withNote = (reason: string): string => (options.skipNotes === undefined ? reason : `${reason}；${options.skipNotes}`)
   const skipped: Skipped[] = disabledAsSkipped(ruleset, [...disabled], withNote('该规则在当前配置中被禁用'))
@@ -369,11 +401,6 @@ export function runCheck(input: ArchiveInput, ruleset: Ruleset, options: CheckOp
     if (disabled.has(ruleId) || (options.onlyRules.length > 0 && !only.has(ruleId))) continue
     skipped.push({ rule: ruleId, reason: withNote(reason) })
     already.add(ruleId)
-  }
-  for (const rule of ruleset.rules) {
-    if (disabled.has(rule.id) || base.fired.has(rule.id) || already.has(rule.id)) continue
-    if (options.onlyRules.length > 0 && !only.has(rule.id)) continue
-    skipped.push({ rule: rule.id, reason: withNote('材料满足该检查的前置条件且未发现差异条目') })
   }
   if (options.onlyRules.length > 0) {
     const notSelected = ruleset.rules.filter((rule) => !only.has(rule.id) && !disabled.has(rule.id))
@@ -392,5 +419,6 @@ export function runCheck(input: ArchiveInput, ruleset: Ruleset, options: CheckOp
     checkedAt: options.checkedAt,
     issues: context.issues,
     skipped,
+    warnings: input.warnings,
   })
 }
