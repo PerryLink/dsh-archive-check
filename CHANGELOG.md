@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.26] - 2026-12-20
+
+- Release workflow: switch npm publishing to Trusted Publishing (OIDC), removing the NPM_TOKEN and staged-publish fallback.
+
 ## [0.2.25] - 2026-12-20
 
 - Add v2 modules, tests and main-entry wiring.
