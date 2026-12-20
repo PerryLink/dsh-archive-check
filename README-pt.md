@@ -8,7 +8,7 @@
 
 # dsh-archive-check
 
-Versão atual `0.2.24`.
+Versão atual `0.2.25`.
 
 **Verifica linha a linha um registo de arquivo: descrição completa, 档号 únicos, 件号 sem falhas, prazos de conservação conforme a sua própria tabela e datas legíveis — e devolve uma lista do que está inconsistente, onde e como corrigir.**
 

@@ -8,7 +8,7 @@
 
 # dsh-archive-check
 
-Versión actual `0.2.24`.
+Versión actual `0.2.25`.
 
 **Comprueba fila a fila un registro de archivo: descripción completa, 档号 únicos, 件号 sin huecos, plazos de conservación según tu propia tabla y fechas legibles — y devuelve una lista de qué es inconsistente, dónde y cómo corregirlo.**
 
