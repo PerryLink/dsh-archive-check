@@ -1,6 +1,6 @@
 {
   "name": "dsh-archive-check",
-  "version": "0.2.27",
+  "version": "0.2.28",
   "description": "档案归档完整性与保管期限核对插件：依据《档案法》及配套规定核对著录、档号、件号与期限表并标注差异。",
   "type": "module",
   "main": "lib/index.mjs",
