@@ -8,11 +8,12 @@ import type { Config as ConfigShape } from './config.ts'
 import { runCheck } from './check.ts'
 import { MaterialError, parseMaterial } from './parse.ts'
 import { buildView } from './view.ts'
-import { loadRulesetFile } from './shared/memo.ts'
+import { loadRulesetOrPack } from './rulepack-loader.ts'
 
 export const name = 'dsh-archive-check'
 export const inject = ['tools']
-export { Config }
+export { Config, loadRulesetOrPack }
+export { loadExternalRulepackDir } from './rulepack-loader.ts'
 
 /** Tool id exposed to the model, and the row id in `cordis.patch.yml`. */
 export const TOOL_NAME = 'archive_check'
@@ -123,7 +124,7 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
         const relative = args.rulesFile !== undefined && args.rulesFile.trim() !== '' ? args.rulesFile : config.rulesFile
         const [material, ruleset] = await Promise.all([
           readMaterial(args.file, args.material, exec.signal),
-          loadRulesetFile(resolvePackageFile(relative)),
+          loadRulesetOrPack(resolvePackageFile(relative), name),
         ])
         exec.signal.throwIfAborted()
         const input = parseMaterial(material.text, material.target)
