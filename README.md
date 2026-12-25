@@ -4,6 +4,8 @@
 
 [English](README-en.md)
 
+> **隐私双轴声明**：`轴1 执行隔离：Plugin Local-Only（插件零外联）` × `轴2 端到端数据边界：Egress: Unknown (Host-Managed)`（非 `E2E-Airgapped` 自证，取决于宿主机模型端点）。
+
 逐行核对归档登记表的著录完整性、档号唯一性、件号连续性、保管期限用词与形成日期，按版本化规则包（AR-001…AR-007）输出可追溯差异清单。
 
 ![dsh-archive-check 工具卡片](docs/assets/dsh-archive-check-tool-card-2026-12-14.png)
