@@ -20,6 +20,13 @@ Check archival filing registers row by row for metadata completeness, archival c
 dsh plugin --profile <name> add dsh-archive-check
 ```
 
+### Try this first after install
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(Bundled sample: `samples/quickstart/input/AR-001-unsafe.json`)*
+
+
 ### 2. Run with the bundled sample
 
 Ask DeepSeek Harness in chat:
