@@ -10,6 +10,11 @@
 
 ![dsh-archive-check 工具卡片](docs/assets/dsh-archive-check-tool-card-2026-12-14.png)
 
+
+### 装完后第一句试试
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
 ## 简介
 
 `dsh-archive-check` 是面向档案员与办公室文秘的 DeepSeek Harness（DSH）纯本地核查插件。它只读解析 JSON/YAML 归档登记表（包含全宗、年度与逐条归档条目），依据随包规则包 `rules/archive-check.yaml` 自动核对必填著录栏目、档号唯一性、纯数字件号连续性、本机构保管期限用词、形成日期与登记年度一致性以及移交到期提醒，为人工复核提供精准行号与栏名定位。
@@ -37,6 +42,11 @@ node samples/quickstart/run.mjs --check
 插件将读取自带样例 `samples/quickstart/input/AR-001-unsafe.json`，返回命中差异条目与未配置规则的 `skipped` 清单。
 
 ![dsh-archive-check 快速上手示例](docs/assets/quickstart.png)
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -72,7 +82,7 @@ node samples/quickstart/run.mjs --check
 ## 兼容性
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 纯本地只读规则核查
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 纯本地只读规则核查
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
